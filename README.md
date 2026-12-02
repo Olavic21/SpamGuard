@@ -6,8 +6,8 @@ Projet réalisé dans le cadre du TP *Développement des services et application
 
 ## Équipe
 
-- Étudiant A : OLAMA Victoire Aimé — modèle, API FastAPI
-- Étudiant B : NOUMEME WEMBOU Juste Arnaud — application Android
+- Étudiant A : OLAMA Victoire Aimé ITT3-IR— modèle, API FastAPI
+- Étudiant B : NOUMEME WEMBOU Juste Arnaud ITT3-IR — application Android
 
 ## Architecture
 
