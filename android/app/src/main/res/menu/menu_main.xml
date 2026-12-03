@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?> 
-<menu xmlns:android="http://schemas.android.com/apk/res/android" 
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
@@ -8,5 +8,11 @@
         android:title="@string/menu_historique"
         app:iconTint="@color/on_primary"
         app:showAsAction="always" />
- 
-</menu> 
+
+    <item
+        android:id="@+id/action_modele"
+        android:icon="@drawable/ic_info"
+        android:title="@string/menu_modele"
+        app:iconTint="@color/on_primary"
+        app:showAsAction="always" />
+</menu>
