@@ -15,4 +15,5 @@
         android:title="@string/menu_modele"
         app:iconTint="@color/on_primary"
         app:showAsAction="always" />
+
 </menu>

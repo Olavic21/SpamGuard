@@ -54,5 +54,6 @@
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp"
             tools:progress="97" />
+
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
