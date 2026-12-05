@@ -44,10 +44,14 @@ public class MainActivity extends AppCompatActivity {
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
 
-        // Menu de la barre
+        // Menu de la barre : historique (étape 5) et modèle (étape 6)
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_modele) {
+            int id = item.getItemId();
+            if (id == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            } else if (id == R.id.action_modele) {
                 startActivity(new Intent(this, ModeleActivity.class));
                 return true;
             }
