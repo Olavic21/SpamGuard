@@ -51,18 +51,24 @@ public class ModeleActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.btnReessayer).setOnClickListener(v -> viewModel.chargerInfos());
-        // Pas après une rotation : on ne recharge que si rien n'a encore été chargé
+
+        // Ne recharge pas les infos après une rotation de l'écran
         if (viewModel.getInfos().getValue() == null) viewModel.chargerInfos();
     }
 
     private void afficher(InfosModele m) {
         ((TextView) findViewById(R.id.tvAlgorithme)).setText(m.getAlgorithme());
-        ((TextView) findViewById(R.id.tvDate)).setText(getString(R.string.date_format, m.getDateEntrainement()));
+        ((TextView) findViewById(R.id.tvDate)).setText(
+                getString(R.string.date_format, m.getDateEntrainement()));
 
-        remplirTuile(R.id.tuileExactitude, R.string.metrique_exactitude, R.string.aide_exactitude, m.getExactitude());
-        remplirTuile(R.id.tuilePrecision, R.string.metrique_precision, R.string.aide_precision, m.getPrecisionSpam());
-        remplirTuile(R.id.tuileRappel, R.string.metrique_rappel, R.string.aide_rappel, m.getRappelSpam());
-        remplirTuile(R.id.tuileF1, R.string.metrique_f1, R.string.aide_f1, m.getF1Spam());
+        remplirTuile(R.id.tuileExactitude, R.string.metrique_exactitude,
+                R.string.aide_exactitude, m.getExactitude());
+        remplirTuile(R.id.tuilePrecision, R.string.metrique_precision,
+                R.string.aide_precision, m.getPrecisionSpam());
+        remplirTuile(R.id.tuileRappel, R.string.metrique_rappel,
+                R.string.aide_rappel, m.getRappelSpam());
+        remplirTuile(R.id.tuileF1, R.string.metrique_f1,
+                R.string.aide_f1, m.getF1Spam());
 
         ((TextView) findViewById(R.id.tvNbEntrainement))
                 .setText(getString(R.string.nb_entrainement_format, m.getNbEntrainement()));

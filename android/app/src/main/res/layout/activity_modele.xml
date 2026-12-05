@@ -22,6 +22,7 @@
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/ic_arrow_back"
             app:title="@string/titre_modele" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -93,7 +94,9 @@
                             app:drawableStartCompat="@drawable/ic_calendar"
                             app:drawableTint="@color/on_primary"
                             tools:text="Entraîné le 2026-11-12 10:30" />
+
                     </LinearLayout>
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -125,6 +128,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1" />
+
             </LinearLayout>
 
             <LinearLayout
@@ -145,6 +149,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1" />
+
             </LinearLayout>
 
             <!-- ===== Données ===== -->
@@ -209,8 +214,10 @@
                         android:text="@string/source_dataset"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -250,5 +257,6 @@
             android:layout_marginTop="16dp"
             android:text="@string/reessayer"
             android:textAllCaps="false" />
+
     </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
