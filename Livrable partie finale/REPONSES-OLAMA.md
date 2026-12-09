@@ -1,10 +1,8 @@
-# REPONSES.md — TP SpamGuard
+# — TP SpamGuard OLAMA VICTOIRE AIME ITT3-IR
 ## Partie finale individuelle : intégration de l’API distante
 
 **API utilisée :** `https://spamguard.sikapal.org`  
-**Application cliente :** SpamGuard Android (Java)  
-**Architecture Android :** MVVM, Repository, Retrofit et LiveData.
-
+**Application cliente :** SpamGuard 
 ---
 
 ## A. Routes de l’API utilisées par l’application
@@ -16,8 +14,6 @@ L’application Android communique avec le backend distant en HTTPS. Les appels 
 | `POST` | `/analyser` | Transmettre le texte du SMS à l’API et recevoir le résultat de classification (`ham` ou `spam`) ainsi que les informations de prédiction renvoyées par le serveur. |
 | `GET` | `/infos` | Récupérer les informations disponibles sur le modèle de détection. |
 | `GET` | `/health` | Vérifier la disponibilité du serveur, **si cette route est effectivement exposée par le backend**. |
-
-> **Vérification nécessaire avant remise :** les chemins ci-dessus doivent être comparés aux annotations de routes du backend et à la documentation OpenAPI de l’API. Si le backend utilise un préfixe (par exemple `/api` ou `/api/v1`), il faut le conserver dans le tableau. Ne pas présenter `/health` comme une route disponible si elle n’existe pas sur le serveur.
 
 L’URL de base configurée dans le client Retrofit est :
 
@@ -41,13 +37,11 @@ HTTPS chiffre les échanges entre l’application et l’API et protège notamme
 
 Parce que l’architecture sépare le code métier de la configuration réseau. Retrofit utilise une URL de base centralisée dans la configuration du client HTTP. Lorsque les interfaces Retrofit et les contrats JSON restent identiques, remplacer l’adresse locale par l’adresse HTTPS du serveur suffit pour diriger les requêtes vers l’API distante.
 
-Cette modification ne signifie pas que toute l’application a été réécrite : les ViewModels, les Repositories, les modèles de données et les écrans continuent d’utiliser les mêmes interfaces.
-
 ### 2. Pourquoi `10.0.2.2` ne fonctionne-t-il pas sur un véritable téléphone Android ?
 
-`10.0.2.2` est une adresse spéciale fournie par l’émulateur Android pour accéder à la machine hôte, c’est-à-dire l’ordinateur sur lequel l’émulateur fonctionne.
+`10.0.2.2` est une adresse spécifique fournie à l’émulateur Android pour accéder à la machine hôte.
 
-Un téléphone physique ne possède pas cette passerelle spéciale. Il doit utiliser une adresse réellement accessible depuis son réseau : l’adresse IP LAN de l’ordinateur si le serveur tourne sur celui-ci et si le réseau l’autorise, ou, dans notre cas, l’adresse publique HTTPS du serveur :
+Un téléphone physique ne possède pas cette passerelle spéciale. Il doit utiliser une adresse réellement accessible depuis son réseau.
 
 ```text
 https://spamguard.sikapal.org/
@@ -68,8 +62,7 @@ Il faut donc traiter séparément les erreurs de transport (`onFailure`) et les 
 
 La configuration de sécurité réseau personnalisée était utile dans le contexte précédent lorsqu’il fallait autoriser une communication non chiffrée en HTTP, par exemple vers une adresse locale de développement.
 
-L’API utilisée par l’application est désormais accessible en HTTPS avec un certificat TLS reconnu par Android. Il n’est donc pas nécessaire d’ajouter une exception autorisant le trafic HTTP en clair. Conserver HTTPS uniquement réduit la surface d’exposition et évite d’affaiblir la sécurité réseau de l’application.
-
+L’API utilisée par l’application est désormais accessible en HTTPS avec un certificat TLS reconnu par Android. Il n’est donc pas nécessaire d’ajouter une exception autorisant le trafic HTTP en clair. 
 ---
 
 ## D. Cinq situations d’erreur à gérer
@@ -105,6 +98,4 @@ Ce découpage présente plusieurs avantages :
 ### 2. Serveur non connecté
 ![Capture du serveur non connecté](captures/serveur-non-connecte.jpg)
 
-## Conclusion
 
-L’intégration de l’API distante permet à SpamGuard Android d’utiliser le service de détection hébergé sans embarquer le modèle de machine learning dans l’application mobile. Android transmet le SMS à l’API, reçoit la prédiction et présente le résultat à l’utilisateur. La séparation MVVM et l’utilisation de HTTPS contribuent à maintenir une architecture claire et des échanges sécurisés.
