@@ -1,10 +1,16 @@
 {
   "algorithme": "Naive Bayes",
-  "exactitude": 0.9874,
-  "precision_spam": 0.9927,
-  "rappel_spam": 0.9128,
-  "f1_spam": 0.951,
-  "nb_entrainement": 4459,
-  "nb_test": 1115,
-  "date_entrainement": "2026-12-02 12:31"
+  "exactitude": 0.9905,
+  "precision_spam": 0.958,
+  "rappel_spam": 0.9716,
+  "f1_spam": 0.9648,
+  "nb_total": 5282,
+  "nb_entrainement": 4225,
+  "nb_test": 1057,
+  "repartition": {
+    "ham": 4579,
+    "spam": 703
+  },
+  "dataset": "spamguard_multilingual.tsv",
+  "date_entrainement": "2026-12-09 12:41"
 }
