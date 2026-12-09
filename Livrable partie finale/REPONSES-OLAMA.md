@@ -75,8 +75,6 @@ L’API utilisée par l’application est désormais accessible en HTTPS avec un
 | 4. HTTP 422 — Validation Error | Le corps JSON est absent, incomplet ou ne respecte pas le modèle attendu par l’API. | Vérifier les champs envoyés, leur nom, leur type et les contraintes Pydantic du backend ; informer l’utilisateur que le texte n’a pas pu être traité. |
 | 5. HTTP 500 — Internal Server Error | Une exception non gérée s’est produite dans le backend, par exemple pendant le chargement du modèle ou la prédiction. | Afficher un message générique d’erreur serveur, journaliser les détails techniques sans exposer de données sensibles et réessayer ultérieurement. |
 
-**Règle de traitement :** les erreurs de connexion passent par `onFailure`. Les erreurs HTTP (404, 422, 500, etc.) passent par `onResponse` et doivent être identifiées à partir du code de statut.
-
 ---
 
 ## E. Respect de l’architecture MVVM
