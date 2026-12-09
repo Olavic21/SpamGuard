@@ -2,16 +2,18 @@ package com.supptic.spamguard.data;
  
 import androidx.annotation.NonNull; 
 import androidx.lifecycle.LiveData; 
-import androidx.lifecycle.MutableLiveData; 
- 
+import androidx.lifecycle.MutableLiveData;
+import android.util.Log;
+
 import com.google.gson.JsonParser; 
 import com.supptic.spamguard.model.Analyse; 
 import com.supptic.spamguard.model.InfosModele; 
 import com.supptic.spamguard.model.ReponseAnalyse; 
 import com.supptic.spamguard.model.RequeteAnalyse; 
 import com.supptic.spamguard.network.ApiService; 
-import com.supptic.spamguard.network.RetrofitClient; 
- 
+import com.supptic.spamguard.network.RetrofitClient;
+import com.supptic.spamguard.model.EtatServeur;
+
 import java.util.ArrayList; 
 import java.util.List; 
  
@@ -47,7 +49,12 @@ ArrayList<>());
  
     public void infosModele(Rappel<InfosModele> rappel) { 
         executer(api.infosModele(), rappel); 
-    } 
+    }
+    public void verifierServeur(Rappel<EtatServeur> rappel) {
+
+        executer(api.verifierSante(), rappel);
+
+    }
  
     public void viderHistorique() { 
         historique.setValue(new ArrayList<>()); 
@@ -62,13 +69,19 @@ ArrayList<>());
                 } else { 
                     rappel.surResultat(Resultat.erreur(messageErreur(response))); 
                 } 
-            } 
- 
-            @Override 
-            public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) { 
-                rappel.surResultat(Resultat.erreur( 
-                        "Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée.")); 
-            } 
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) {
+
+                String message = t.getClass().getSimpleName()
+                        + " : "
+                        + (t.getMessage() != null ? t.getMessage() : "Aucun détail disponible");
+
+                Log.e("SpamGuard_API", message, t);
+
+                rappel.surResultat(Resultat.erreur(message));
+            }
         }); 
     } 
  
